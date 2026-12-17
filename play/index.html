@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta name="theme-color" content="#14182a">
+<title>Hexshot</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1120; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* Portrait game: phones fill the screen, wide screens get a centered phone-shaped canvas. */
+  #nox-canvas { width: 100%; height: 100%; display: block; outline: none; }
+  @media (min-aspect-ratio: 3/4) {
+    #nox-canvas { width: calc(100vh * 0.4621); height: 100vh; border-radius: 18px; box-shadow: 0 20px 80px rgba(0,0,0,.6); }
+  }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+             color: #fff; font: 600 18px system-ui, sans-serif; background: #0e1120; transition: opacity .4s ease-out; }
+  #loading b { font-size: 42px; letter-spacing: .02em; color: #ffc62b; }
+  #bar { width: 220px; height: 10px; border-radius: 6px; background: #252b47; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 30%; background: #3fcb5a; animation: slide 1.1s ease-in-out infinite alternate; }
+  @keyframes slide { from { margin-left: 0 } to { margin-left: 70% } }
+  #err { color: #ff8a80; max-width: 320px; text-align: center; font-weight: 500; display: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="nox-canvas" tabindex="0"></canvas></div>
+<div id="loading"><b>Hexshot</b><div id="bar"><i></i></div><span id="msg">Loading…</span><span id="err"></span></div>
+<script>
+  // Audio unlock + diagnostics. The engine opens its AudioContext after the first tap
+  // (autoplay policy); Safari may still create it suspended, so every later gesture
+  // resumes it. State changes are logged as "[audio] ..." for headless-browser checks.
+  (function () {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctxs = [];
+    window.AudioContext = class extends AC {
+      constructor(...a) {
+        super(...a);
+        ctxs.push(this);
+        console.log("[audio] AudioContext created, state=" + this.state);
+        this.addEventListener("statechange", () => console.log("[audio] AudioContext state=" + this.state));
+        if (this.state !== "running") this.resume().catch(() => {});
+      }
+    };
+    const unlock = () => ctxs.forEach((c) => { if (c.state !== "running" && !document.hidden) c.resume().catch(() => {}); });
+    ["pointerdown", "pointerup", "touchend", "keydown"].forEach((t) => document.addEventListener(t, unlock, true));
+    // A hidden tab (another tab, a minimised window, a locked phone) is silent until it shows again.
+    document.addEventListener("visibilitychange", () => ctxs.forEach((c) => (document.hidden ? c.suspend() : c.resume()).catch(() => {})));
+  })();
+</script>
+<script>
+  // A WebGPU older than wgpu expects (Safari without GPUAdapter.info: wgpu reads info.description and
+  // the page died with "undefined is not an object (evaluating 'arg1.description')") is hidden, so the
+  // engine draws with WebGL2. ?gl=1 does the same anywhere.
+  // A browser with WebGPU but no adapter for this GPU (Chrome on older Android phones) is hidden too:
+  // wgpu then uses WebGPU only and found nothing. The module awaits window.noxGpu before start().
+  window.noxGpu = (async function () {
+    const toGl = (why) => {
+      try { Object.defineProperty(navigator, "gpu", { value: undefined, configurable: true }); } catch (e) {}
+      console.log("[gpu] " + why + "drawing with WebGL2");
+    };
+    const old = navigator.gpu && window.GPUAdapter && !("info" in GPUAdapter.prototype);
+    if (old || new URLSearchParams(location.search).get("gl") === "1") return toGl(old ? "WebGPU without adapter.info, " : "");
+    if (!navigator.gpu) return;
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" }).catch(() => null);
+    if (!adapter) toGl("WebGPU without an adapter, ");
+  })();
+</script>
+<script>
+  // Performance diagnostics (crates/nox_engine/src/web_diag.rs): open the page with ?diag. The panel shows
+  // the engine's frame stats and the browser's own frame pacing; the buttons reload with ?scale (the render
+  // scale: the 3D scene's fraction of the canvas pixels), ?msaa=1 and ?gl=1 (WebGL2) so each cause can be tried alone. "Copy report"
+  // puts everything, with the last 30 s of samples, on the clipboard.
+  (function () {
+    const q = new URLSearchParams(location.search);
+    if (!q.has("diag")) return;
+    const css = document.createElement("style");
+    css.textContent = `#nox-diag { position: fixed; top: 8px; left: 8px; z-index: 10; width: 360px; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 8px 10px; border-radius: 8px;
+      background: rgba(8,10,20,.82); color: #e8ecff; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; pointer-events: auto; }
+      #nox-diag b { color: #ffc62b; font-weight: 600; } #nox-diag .bad { color: #ff8a80; } #nox-diag .ok { color: #8be39a; }
+      #nox-diag .row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+      #nox-diag button { font: inherit; padding: 3px 7px; border-radius: 5px; border: 1px solid #3a4266; background: #1b2140; color: #e8ecff; cursor: pointer; }
+      #nox-diag button.on { background: #ffc62b; color: #111; border-color: #ffc62b; } #nox-diag pre { margin: 0; white-space: pre-wrap; }`;
+    document.head.appendChild(css);
+    const box = document.createElement("div");
+    box.id = "nox-diag";
+    box.innerHTML = `<pre id="nox-diag-text">waiting for the engine…</pre>
+      <div class="row" data-k="scale"><span>scale</span></div>
+      <div class="row" data-k="msaa"><span>msaa</span></div>
+      <div class="row" data-k="gl"><span>api</span></div>
+      <div class="row"><button id="nox-diag-copy">Copy report</button><button id="nox-diag-hide">Hide</button></div>`;
+    const reloadWith = (k, v) => { const p = new URLSearchParams(location.search); v == null ? p.delete(k) : p.set(k, v); location.search = p.toString(); };
+    const options = { scale: [["1", null], ["0.75", "0.75"], ["0.5", "0.5"]], msaa: [["4x", null], ["off", "1"]], gl: [["WebGPU", null], ["WebGL2", "1"]] };
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.appendChild(box);
+      for (const [k, opts] of Object.entries(options)) {
+        const row = box.querySelector(`[data-k="${k}"]`);
+        for (const [label, v] of opts) {
+          const b = document.createElement("button");
+          b.textContent = label;
+          if ((q.get(k) ?? null) === v) b.className = "on";
+          b.onclick = () => reloadWith(k, v);
+          row.appendChild(b);
+        }
+      }
+      box.querySelector("#nox-diag-hide").onclick = () => box.remove();
+      box.querySelector("#nox-diag-copy").onclick = async (ev) => {
+        const report = JSON.stringify({ url: location.href, ua: navigator.userAgent, screen: [screen.width, screen.height], dpr: devicePixelRatio,
+          window: [innerWidth, innerHeight], cores: navigator.hardwareConcurrency, browser_frames: pacing(), now: window.nox_diag && window.nox_diag(), history }, null, 1);
+        try { await navigator.clipboard.writeText(report); ev.target.textContent = "Copied"; }
+        catch { console.log(report); ev.target.textContent = "In the console"; }
+        setTimeout(() => (ev.target.textContent = "Copy report"), 1500);
+      };
+    });
+    // The browser's own frame pacing (requestAnimationFrame), apart from the engine's: a busy tab or
+    // compositor shows here even when the engine's work is small.
+    const raf = [];
+    let prev = 0;
+    const loop = (t) => { if (prev) { raf.push(t - prev); if (raf.length > 240) raf.shift(); } prev = t; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    const pacing = () => {
+      if (raf.length < 10) return null;
+      const s = [...raf].sort((a, b) => a - b), at = (p) => s[Math.round((s.length - 1) * p)];
+      return { refresh_hz: Math.round(1000 / at(0.5)), p50: +at(0.5).toFixed(1), p95: +at(0.95).toFixed(1), max: +s[s.length - 1].toFixed(1) };
+    };
+    const history = [];
+    const cls = (bad) => (bad ? "bad" : "ok");
+    setInterval(() => {
+      const d = window.nox_diag && window.nox_diag();
+      const el = document.getElementById("nox-diag-text");
+      if (!d || !el) return;
+      history.push({ t: Math.round(performance.now() / 1000), fps: d.fps, p95: d.frame_ms.p95, max: d.frame_ms.max, hitches: d.hitches, cpu: d.cpu_ms });
+      if (history.length > 60) history.shift();
+      const br = pacing();
+      const budget = br ? 1000 / br.refresh_hz : 16.7;
+      const gpuMs = d.gpu_ms.reduce((a, g) => a + g[1], 0);
+      const hints = [];
+      if (d.frame_ms.p50 > budget * 1.4 && d.cpu_ms < d.frame_ms.p50 * 0.5) hints.push(`GPU / fill bound: try scale 0.5 or msaa off`);
+      if (d.cpu_ms > budget * 0.7) hints.push(`CPU bound: ${d.cpu_top[0]?.[0]} ${d.cpu_top[0]?.[1]} ms`);
+      if (d.hitches > 2) hints.push(`${d.hitches} hitches in 2 s (GC, tab, other apps)`);
+      if (!hints.length) hints.push("looks smooth");
+      el.innerHTML =
+        `<b>${d.fps} fps</b>  frame p50 ${d.frame_ms.p50}  p95 <span class="${cls(d.frame_ms.p95 > budget * 1.5)}">${d.frame_ms.p95}</span>  max ${d.frame_ms.max} ms\n` +
+        `hitches/2s <span class="${cls(d.hitches > 2)}">${d.hitches}</span>   browser ${br ? br.refresh_hz + " Hz, p95 " + br.p95 + " ms" : "…"}\n` +
+        `cpu ${d.cpu_ms} ms  ` + d.cpu_top.slice(0, 3).map((c) => `${c[0]} ${c[1]}`).join(", ") + `\n` +
+        `gpu ${d.gpu_ms.length ? gpuMs.toFixed(1) + " ms" : "n/a (no timer on web)"}\n` +
+        `canvas ${d.canvas[0]}×${d.canvas[1]} (${(d.canvas[0] * d.canvas[1] / 1e6).toFixed(1)} MP)  dpr ${d.dpr}×${d.scale}  msaa ${d.msaa}\n` +
+        `${d.backend}  ${d.gpu || "?"}\n` +
+        `draws ${d.draws}  tris ${d.triangles}  ent ${d.entities}  ticks ${d.ticks_per_s}/s\n` +
+        hints.map((h) => "→ " + h).join("\n");
+    }, 500);
+  })();
+</script>
+<script type="module">
+  // The bridge and the game's web modules are in place before the engine starts.
+  import "./nox/modules.js";
+  import init, { start } from "./pkg/nox_game.js";
+  // The game's content parts (nox build web lists them), fetched while the module compiles.
+  const PACK = ["pkg/game-edb328ab4b59-0.noxpack","pkg/game-edb328ab4b59-1.noxpack","pkg/game-edb328ab4b59-2.noxpack","pkg/game-edb328ab4b59-3.noxpack","pkg/game-edb328ab4b59-4.noxpack","pkg/game-edb328ab4b59-5.noxpack","pkg/game-edb328ab4b59-6.noxpack","pkg/game-edb328ab4b59-7.noxpack","pkg/game-edb328ab4b59-8.noxpack"];
+  const hide = () => { const l = document.getElementById("loading"); l.style.opacity = 0; setTimeout(() => l.remove(), 450); };
+  const fetchPart = async (url) => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`game content ${url}: HTTP ${r.status}`);
+    return new Uint8Array(await r.arrayBuffer());
+  };
+  try {
+    const [, parts] = await Promise.all([init(), Promise.all(PACK.map(fetchPart)), window.noxGpu]);
+    const pack = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+    parts.reduce((at, p) => (pack.set(p, at), at + p.length), 0);
+    start(pack);
+    // The engine starts asynchronously (GPU init); fade the loader after the first frames.
+    setTimeout(hide, 900);
+  } catch (e) {
+    if (String(e).includes("Using exceptions for control flow")) { setTimeout(hide, 900); }
+    else {
+      document.getElementById("msg").textContent = "Could not start the game.";
+      const err = document.getElementById("err"); err.style.display = "block";
+      // A missing pack part, or one from another build (`vfs::mount_pack`), is not the browser's fault.
+      err.textContent = /content|NOXPACK1/.test(String(e)) ? "The game's content did not load. Reload the page." : "This browser may not support WebGPU or WebGL2. Try the latest Chrome, Edge or Safari.";
+      console.error(e);
+    }
+  }
+</script>
+</body>
+</html>
