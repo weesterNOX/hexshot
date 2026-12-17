@@ -127,10 +127,13 @@ function size() {
   const w = host.clientWidth, h = host.clientHeight;
   renderer.setSize(w, h, false);
   cam.aspect = w / h;
-  // portrait: the stage's own shot; wider: further back and the band moved right of the headline
-  const wide = Math.min(Math.max((cam.aspect - 0.7) / 1.6, 0), 1);
-  cam.position.copy(camPos).add(new THREE.Vector3(-1.7 * wide, -0.1 * wide, -1.6 * wide));
-  cam.lookAt(camTarget.clone().add(new THREE.Vector3(-1.7 * wide, 0.15 * wide, 0)));
+  // narrow (a phone): the band centred and close; wide (a PC): a bit further, moved right of the headline
+  const wide = Math.min(Math.max((cam.aspect - 1.1) / 0.9, 0), 1);
+  const near = 0.6 + 0.12 * wide;            // share of the stage camera's distance
+  const side = -1.5 * wide;                   // sideways shift (band goes right)
+  const tgt = camTarget.clone().add(new THREE.Vector3(side, 0.12, 0.35));
+  cam.position.copy(tgt).add(camPos.clone().sub(camTarget).multiplyScalar(near)).add(new THREE.Vector3(0, -0.1 * wide, 0));
+  cam.lookAt(tgt);
   cam.updateProjectionMatrix();
 }
 new ResizeObserver(size).observe(host);
