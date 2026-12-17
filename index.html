@@ -58,28 +58,58 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);g
 .lead{max-width:40em;margin:0 0 28px;font-size:18px}
 .paper .lead{color:#4a3626}
 
-.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
-.shot{flex:0 0 min(260px,72vw);scroll-snap-align:start;margin:0}
-.shot img{border-radius:22px;border:6px solid #2a201b;box-shadow:0 8px 0 #0002}
-.shot figcaption{font-weight:800;margin-top:10px;font-size:16px}
-.shot figcaption span{display:block;font-weight:500;font-size:15px;color:#5a4636}
-.row{display:flex;gap:10px;align-items:center;margin-top:6px}
-.arrow{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font:800 22px Nunito;cursor:pointer}
+.leafy{background:#efe2c2 url(img/leaves.webp) 0 0/360px;color:var(--ink);position:relative}
+.leafy::before,.moss::before{content:"";position:absolute;left:0;right:0;top:-1px;height:26px;background:radial-gradient(18px 14px at 18px 0,var(--edge) 98%,#0000) 0 0/36px 26px repeat-x;pointer-events:none}
+.leafy{--edge:#14231a}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:22px}
+.sec-head img.div{width:min(320px,70%);margin:2px 0 0 -8px;filter:drop-shadow(0 2px 0 #0002)}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 22px;scrollbar-width:thin;scrollbar-color:#8a5a33 #0000}
+.shot{flex:0 0 min(250px,70vw);scroll-snap-align:start;margin:0}
+.shot .frame{border-radius:30px;padding:9px;background:linear-gradient(145deg,#8a5a33,#5a3720 55%,#7a4c2a);box-shadow:0 10px 0 #3b25144d,inset 0 2px 0 #ffffff33,inset 0 -3px 0 #0004}
+.shot img{border-radius:22px;border:3px solid #2a1a10}
+.shot figcaption{font:800 19px Alegreya,serif;margin-top:12px;display:flex;gap:8px;align-items:flex-start}
+.shot figcaption::before{content:"";width:14px;height:14px;flex:none;margin-top:5px;background:#6d8f3a;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.shot figcaption span{display:block;font:500 15px/1.45 Nunito,sans-serif;color:#5a4636}
+.shot figcaption div{display:flex;flex-direction:column}
+.row{display:flex;gap:10px;align-items:center;margin-top:4px}
+.arrow{width:50px;height:50px;border-radius:50%;border:3px solid #3b2514;background:radial-gradient(circle at 35% 30%,#a8743f,#6b4426);color:#fff3da;font:800 24px Nunito;cursor:pointer;box-shadow:0 4px 0 #3b2514}
+.arrow:active{transform:translateY(2px);box-shadow:0 2px 0 #3b2514}
 .arrow:focus-visible{outline:3px solid var(--fox);outline-offset:2px}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;counter-reset:s}
-.step{background:#fff7e8;border:3px solid var(--ink);border-radius:20px;padding:0 0 18px;overflow:hidden;box-shadow:0 5px 0 #0002}
-.step img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:3px solid var(--ink)}
+.moss{position:relative;--edge:#efe2c2;background:radial-gradient(70% 60% at 50% 0%,#5f7d3a55,#0000 70%),linear-gradient(#3d5a2c,#2b4423);color:#fff7e8}
+.moss .lead{color:#e3dcc0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px;counter-reset:s}
+.step{counter-increment:s;position:relative;background:#f6ecd4 url(img/leaves.webp) 0 0/300px;color:var(--ink);border-radius:18px;padding:0 0 18px;box-shadow:0 0 0 3px #3b2514,0 8px 0 3px #1c2b14;transform:rotate(var(--r,0deg));transition:transform .2s}
+.step:nth-child(odd){--r:-1.2deg}.step:nth-child(even){--r:1deg}
+.step:hover{transform:rotate(0) translateY(-4px)}
+.step::before{content:counter(s);position:absolute;top:-16px;left:-10px;z-index:1;width:44px;height:40px;display:grid;place-items:center;font:900 22px Alegreya,serif;color:#fff3da;background:var(--fox);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);filter:drop-shadow(0 3px 0 #0005)}
+.step img{aspect-ratio:16/10;object-fit:cover;width:100%;border-radius:15px 15px 0 0;border-bottom:3px solid #3b2514}
 .step h3{font-size:24px;padding:14px 18px 6px}
-.step p{margin:0;padding:0 18px;font-size:16px}
+.step p{margin:0;padding:0 18px;font-size:15.5px;color:#3f2f22}
 
-.factions{background:linear-gradient(var(--forest2),var(--forest))}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
-.fac{border-radius:22px;padding:22px;background:#0003;border:3px solid #0004;position:relative}
-.fac h3{font-size:30px;margin-bottom:6px}
-.fac .tag{display:inline-block;font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px;color:#1a120c;margin-bottom:12px}
-.fac p{margin:0;color:#ece1c6;font-size:16px}
-.fac img{border-radius:12px;margin-top:14px;border:3px solid #0006}
+.factions{position:relative;background:linear-gradient(#142417f0,#142417c8 40%,#142417f2),url(img/forest.webp) center/cover;--edge:#2b4423}
+.factions::before{content:"";position:absolute;left:0;right:0;top:-1px;height:26px;background:radial-gradient(18px 14px at 18px 0,var(--edge) 98%,#0000) 0 0/36px 26px repeat-x}
+.ftabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.ftab{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;border:3px solid #3b2514;background:#f4ead3;color:var(--ink);font:800 18px Alegreya,serif;cursor:pointer;box-shadow:0 4px 0 #0006;transition:transform .12s}
+.ftab img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #3b2514;background:var(--c)}
+.ftab[aria-selected=true]{background:var(--c);transform:translateY(-3px);box-shadow:0 7px 0 #0006}
+.ftab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,34px);background:#f4ead3 url(img/leaves.webp) 0 0/320px;color:var(--ink);border-radius:26px;padding:clamp(14px,2.4vw,26px);box-shadow:0 0 0 4px #3b2514,0 12px 0 4px #0b140d99}
+@media(max-width:820px){.fpanel{grid-template-columns:1fr}}
+.fhero{border-radius:18px;overflow:hidden;border:4px solid #3b2514;background:var(--c);align-self:start}
+.fhero img{width:100%;aspect-ratio:64/30;object-fit:cover}
+.fleft{display:flex;flex-direction:column;gap:18px}.ftips{font-size:16px;color:#3f2f22}.ftips li::before{background:var(--c);outline:2px solid #3b2514}
+.finfo h3{font-size:clamp(30px,3.4vw,40px)}
+.finfo .tag{display:inline-block;font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px;border:2px solid #3b2514;background:var(--c);margin:6px 0 10px}
+.finfo>p{margin:0 0 14px;color:#3f2f22}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.fcard{background:#fffaf0;border:3px solid #3b2514;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #3b251433}
+.fcard img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:2px solid #3b2514}
+.fcard b{display:block;font:800 16px/1.15 Alegreya,serif;padding:8px 10px 2px}
+.fcard span{display:block;font-size:13px;line-height:1.35;padding:0 10px 10px;color:#5a4636}
+.fpanel{animation:fin .35s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.fpanel{animation:none}.step{transform:none}}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:820px){.split{grid-template-columns:1fr}}
@@ -133,28 +163,26 @@ footer img{height:54px;width:auto;margin:0 auto 10px}
   </div>
 </header>
 
-<section class="band paper" id="ukazky">
+<section class="band leafy" id="ukazky">
   <div class="wrap">
-    <h2 class="sec-title">Takhle to vypadá v telefonu</h2>
-    <p class="lead">Obrázky jsou ze hry tak, jak běží na mobilu na výšku.</p>
+    <div class="sec-head"><h2 class="sec-title">Takhle to vypadá v telefonu</h2><img class="div" src="img/divider.webp" alt=""><p class="lead">Obrázky jsou ze hry tak, jak běží na mobilu na výšku.</p></div>
     <div class="shots" id="shots"></div>
     <div class="row"><button class="arrow" id="prev" aria-label="Předchozí">‹</button><button class="arrow" id="next" aria-label="Další">›</button></div>
   </div>
 </section>
 
-<section class="band paper" id="jak" style="background:var(--paper2)">
+<section class="band moss" id="jak">
   <div class="wrap">
-    <h2 class="sec-title">Jak se hraje</h2>
-    <p class="lead">Pět kroků od táboráku k padlé pevnosti.</p>
+    <div class="sec-head"><h2 class="sec-title">Jak se hraje</h2><img class="div" src="img/divider.webp" alt=""><p class="lead">Pět kroků od táboráku k padlé pevnosti.</p></div>
     <div class="steps" id="steps"></div>
   </div>
 </section>
 
 <section class="band factions" id="frakce">
   <div class="wrap">
-    <h2 class="sec-title">Čtyři kmeny, čtyři způsoby boje</h2>
-    <p class="lead" style="color:#e4d8bb">Každá frakce má vlastní balíček 22 karet, vlastního krále a jiný styl.</p>
-    <div class="fgrid" id="fgrid"></div>
+    <div class="sec-head"><h2 class="sec-title">Čtyři kmeny, čtyři způsoby boje</h2><img class="div" src="img/divider.webp" alt=""><p class="lead" style="color:#e4d8bb">Každý kmen má vlastní balíček 22 karet, vlastního krále a jiný styl. Klepni na kmen a podívej se na jeho karty.</p></div>
+    <div class="ftabs" id="ftabs" role="tablist" aria-label="Kmeny"></div>
+    <div id="fpanel" role="tabpanel"></div>
   </div>
 </section>
 
@@ -218,18 +246,24 @@ const steps = [
   ["c_arrows","Kouzli","Déšť šípů, Vichřice křídel, léčení, mráz. Schopnosti krále se nabíjejí a můžeš je nechat sesílat automaticky."],
   ["c_cattower","Zboř pevnost","Zaber doly a vísky kvůli zlatu, prolom zdi a nepřátelský hrad padne."]
 ];
-const facs = [
-  ["Kočky","Rychlé a dravé","#f6b04a","Silné armády na blízko, berserkři, jezdci. Jednotky běhají o 10 % rychleji.","c_guard"],
-  ["Ptáci","Střelci na dálku","#7ab8ef","Zprvu slabí a nečetní, časem uživí víc jednotek. Král střílí z luku a s každou úrovní je silnější.","c_b_barracks"],
-  ["Hlodavci","Ekonomika a síla","#c9d26a","Roj laciných prakovníků, pasti na cestách a na konci velký křeček. O 20 % vyšší příjem.","c_r_hamster"],
-  ["Šneci","Kouzelníci","#b493dc","Král místo útoku léčí své jednotky. Vyvolávají slizy, jed a zpomalení.","c_magetower_snails"]
-];
+const facs = [["cats", "Kočky", "Rychlé a dravé", "#f6b04a", "Silné armády na blízko: berserkři, kušiníci, katapulty. Jednotky běhají o 10 % rychleji a král se v boji roztočí jako vír."], ["birds", "Ptáci", "Střelci na dálku", "#7ab8ef", "Zprvu slabí a nečetní, každé 2,5 minuty uživí každá budova o jednotku víc. Král střílí z luku a s každou úrovní je silnější."], ["chinchillas", "Hlodavci", "Ekonomika a síla", "#c9d26a", "Roj laciných prakovníků, pasti na cestách a na konci obrněný křeček. O 20 % vyšší příjem než ostatní kmeny."], ["snails", "Šneci", "Kouzelníci", "#b493dc", "Král místo útoku léčí své jednotky. Šneci vyvolávají dočasné slizy, plivou jed a zpomalují. Jsou pomalejší, ale nevzdávají se."]];
+const ftips = {"cats": ["Král: válečník na blízko s Výpadem a Vírem čepele", "Silné ve střetu, berserkři každou čtvrtou ranou zasáhnou ×2,5", "Hraj rychle: tlač vojáky na hrad dřív, než se soupeř rozjede"], "birds": ["Král: lukostřelec, začíná slabý, s úrovněmi sílí", "Střelci, pěvci a balisty bojují z dálky", "Hraj trpělivě: každá budova časem uživí víc jednotek"], "chinchillas": ["Král: bojovník s Válečným pokřikem pro celé vojsko", "O 20 % vyšší příjem, víc karet a vylepšení", "Hraj ekonomicky: zaber doly, postav továrnu, pošli křečky"], "snails": ["Král: léčitel, místo útoku uzdravuje své jednotky", "Slizy, jed, zmražení a zpomalení nepřátel", "Hraj vytrvale: udrž vojsko naživu a vyvolávej posily"]};
+const fcards = {"cats": [["c_barracks", "Síň berserkrů", "Vytvoří 2 berserkry (rychlé útoky, každá čtvrtá rána ×2,5)"], ["guard", "Strážnice", "Vytvoří 2 domobrance (levný roj)"], ["crossbows", "Střelnice kušiníků", "Vytvoří kušiníka (dostřel, proti obrněným)"], ["cattower", "Katapultová věž", "Pomalá, velký dosah, plošné poškození"], ["whirl", "Vír čepele", "Král se roztočí a zasáhne vše kolem sebe"], ["c_magetower", "Šamanský tábor", "Vytvoří šamana: spojenci kolem něj útočí o 25 % rychleji"]], "birds": [["b_longbows", "Dlouhé luky", "Střelci, mágové a katapulty dostřelí o 10 % dál"], ["b_falconry", "Sokolnictví", "Král útočí o 15 % rychleji"], ["b_barracks", "Šermírna", "Vytvoří 2 šermíře (každé třetí ráně uhnou)"], ["b_bards", "Pěvecké hnízdo", "Vytvoří pěvce: střelci kolem něj dostřelí o 25 % dál"], ["arrows", "Déšť šípů", "Tři salvy šípů dopadnou na největší skupinu nepřátel v dosahu královského luku"], ["gust", "Vichřice křídel", "Král mávne křídly: vichřice před ním odhodí nepřátele a na 2 s je zpomalí"]], "chinchillas": [["r_slingers", "Prakovnická hlídka", "Vytvoří 2 prakovníky (laciní, rychlí, slabí)"], ["r_hamster", "Křeččí stáj", "Vytvoří obrněného křečka s palcátem: velký a hodně vydrží"], ["r_trappers", "Věž lapačů", "Vytvoří lapače: zasažený nepřítel 1,5 s neútočí"], ["r_workshop", "Dílna trebuchetů", "Vytvoří trebuchet: velký plošný zásah proti hejnům"], ["r_traps", "Pastičkárna", "Klade pasti na cesty v okolí (45 poškození)"], ["cry", "Válečný pokřik", "Spojenci poblíž +35 % poškození a rychlosti na 6 s"]], "snails": [["s_blobs", "Líheň slizů", "Vyvolá 3 slizy, které žijí 20 s"], ["s_spitters", "Plivačí jezírko", "Vytvoří 2 plivače: zpomalí a otráví"], ["s_shields", "Síň ulitníků", "Vytvoří ulitníka: velmi odolný, malé poškození"], ["s_summon", "Kruh vyvolávání", "Vyvolaní jsou o 20 % silnější a žijí déle"], ["heal", "Modlitba", "Uzdraví krále a jednotky poblíž"], ["freeze", "Zmražení", "Ledový výbuch zmrazí nepřátele poblíž: nehýbou se ani neútočí"]]};
 const $ = id => document.getElementById(id);
-$("shots").innerHTML = shots.map(s => `<figure class="shot"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"><figcaption>${s[1]}<span>${s[2]}</span></figcaption></figure>`).join("");
+$("shots").innerHTML = shots.map(s => `<figure class="shot"><div class="frame"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"></div><figcaption><div>${s[1]}<span>${s[2]}</span></div></figcaption></figure>`).join("");
 $("steps").innerHTML = steps.map(s => `<article class="step"><img src="img/${s[0]}.webp" alt="" loading="lazy"><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join("");
-$("fgrid").innerHTML = facs.map(f => `<article class="fac"><h3>${f[0]}</h3><span class="tag" style="background:${f[2]}">${f[1]}</span><p>${f[3]}</p><img src="img/${f[4]}.webp" alt="" loading="lazy"></article>`).join("");
+const ftabs = $("ftabs"), fpanel = $("fpanel");
+ftabs.innerHTML = facs.map((f, i) => `<button class="ftab" role="tab" id="ft_${f[0]}" style="--c:${f[3]}" aria-selected="${i === 0}"><img src="img/f/${f[0]}.webp" alt="">${f[1]}</button>`).join("");
+const showFac = i => {
+  const [k, name, tag, c, about] = facs[i];
+  [...ftabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
+  fpanel.setAttribute("aria-labelledby", "ft_" + k);
+  fpanel.innerHTML = `<div class="fpanel" style="--c:${c}"><div class="fleft"><div class="fhero"><img src="img/f/${k}.webp" alt="Bojovníci kmene ${name}"></div><ul class="list ftips">${ftips[k].map(t => `<li>${t}</li>`).join("")}</ul></div><div class="finfo"><h3>${name}</h3><span class="tag">${tag}</span><p>${about}</p><div class="fcards">${fcards[k].map(([id, n, d]) => `<div class="fcard"><img src="img/f/${k}_${id}.webp" alt="" loading="lazy"><b>${n}</b><span>${d}</span></div>`).join("")}</div></div></div>`;
+};
+[...ftabs.children].forEach((b, i) => { b.onclick = () => showFac(i); b.onkeydown = e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = (i + d + 4) % 4; ftabs.children[n].focus(); showFac(n); } }; });
+showFac(0);
 const sc = $("shots");
-const step = d => sc.scrollBy({left: d * (sc.firstElementChild.offsetWidth + 18), behavior: "smooth"});
+const step = d => sc.scrollBy({left: d * (sc.firstElementChild.offsetWidth + 22), behavior: "smooth"});
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 sc.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
