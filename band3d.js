@@ -15,7 +15,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const stage = await (await fetch('stage.json')).json();
+const stage = await (await fetch(new URL('stage.json', import.meta.url))).json();
 const env = stage.env;
 const c3 = a => new THREE.Color(a[0], a[1], a[2]);
 scene.background = new THREE.Color('#3a5a2c');
@@ -44,7 +44,7 @@ const loader = new GLTFLoader();
 const models = {};
 const names = [...new Set(stage.ents.map(e => e[0]))];
 let loaded = 0;
-await Promise.all(names.map(n => new Promise(res => loader.load(`models/${n}.glb`, g => {
+await Promise.all(names.map(n => new Promise(res => loader.load(new URL(`models/${n}.glb`, import.meta.url).href, g => {
   // matte as in the game; the ink outline is an inverted hull, so only its back faces may show
   g.scene.traverse(k => { if (k.isMesh) for (const m of [].concat(k.material)) {
     if (m.name === 'outline') { m.side = THREE.FrontSide; continue; }

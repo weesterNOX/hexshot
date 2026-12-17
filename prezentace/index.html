@@ -38,8 +38,11 @@ ul.hex b{font-weight:800}
 img{max-width:100%}
 .tag{display:inline-block;font:800 20px Nunito;padding:4px 16px;border-radius:99px;border:3px solid #3b2514;color:var(--ink)}
 /* title */
-.title .band{position:absolute;right:0;top:0;bottom:0;width:60%;background:url(../img/band.webp) 60% 55%/cover}
-.title .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#142417 0%,#142417cc 22%,#14241700 55%)}
+.title #stage3d{position:absolute;inset:0;background:#2f4a26 url(../img/band.webp) 72% 60%/cover}
+.title #stage3d canvas{width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .8s}
+.title #stage3d.live canvas{opacity:1}
+.title .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#140d08e6 0%,#140d08b3 30%,#140d0800 55%),linear-gradient(0deg,#140d0880,#140d0800 30%)}
+.title .pad{z-index:1}
 .title .logo{width:520px;filter:drop-shadow(0 8px 0 #0006)}
 /* inspiration */
 .insp{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
@@ -87,7 +90,7 @@ img{max-width:100%}
 
 <!-- 1 -->
 <section class="slide forest title" data-notes="Ahoj, tohle je Hexshot, moje hra z jamu. Mobilní strategie na výšku: lesní kmeny zvířat bojují o Střepy Zlatého žaludu. Za pět minut projdu, odkud jsem bral inspiraci, jak se hraje a co všechno v ní je. Na konci je odkaz, ať si to můžete hned zahrát.">
-  <div class="band"></div>
+  <div id="stage3d" role="img" aria-label="Kapela kocoura, ptáčka a mývala hraje u táboráku"></div><div class="shade"></div>
   <div class="pad" style="display:flex;flex-direction:column;justify-content:center;max-width:720px">
     <img class="logo" src="../img/logo.webp" alt="Hexshot">
     <p class="lead" style="font-size:34px;color:#f1e6cc">Mobilní strategie na hexech: veď krále, stav z karet tábory a zbourej nepřátelskou pevnost.</p>
@@ -257,6 +260,8 @@ img{max-width:100%}
 <button class="nav" id="next" aria-label="Další">›</button>
 <div class="hint" id="hint">← → listování · F celá obrazovka · N poznámky</div>
 <div id="notes" aria-live="polite"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="../band3d.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
