@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexshot</title>
+<meta name="claude:search" content="Stránka mobilní strategie Hexshot: lesní království koček, ptáků, hlodavců a šneků bojuje na hexagonálních mapách. Návštěvník si prohlédne ukázky z hry, frakce a mechaniky a stáhne si hru do telefonu s Androidem. Ilustrovaný plakát v barvách hry: tmavý les, pergamen a liščí oranžová, se zlatým tlačítkem ke stažení.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800;900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--forest:#1f3a24;--forest2:#2b4d2f;--night:#142417;
+--paper:light-dark(#f4ead3,#efe3c6);--paper2:light-dark(#e9dcbb,#e2d3ae);
+--ink:#2a201b;--fox:#e8742c;--fox2:#c65a1a;--gold:#f6c94a;--leaf:#8bc34a;
+--bg:light-dark(var(--forest),var(--night))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:#fff7e8;font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);background:#1a120ce6;backdrop-filter:blur(6px);border-bottom:3px solid #3b2a1f}
+nav img{height:40px;width:auto}
+nav .links{display:flex;gap:18px;margin-left:auto;font-weight:800;font-size:15px}
+nav .links a{text-decoration:none;opacity:.9}
+nav .links a:hover{opacity:1;color:var(--gold)}
+nav .get{padding:9px 16px;border-radius:12px;background:var(--fox);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 3px 0 var(--fox2);white-space:nowrap}
+@media(max-width:700px){nav .links{display:none}nav .get{margin-left:auto}}
+
+header{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,#ffb24a55,transparent 60%),linear-gradient(#20391f,#2f5a2c 55%,#4b7a34);padding:clamp(28px,5vw,64px) max(5vw,16px) 0}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero-copy{padding-bottom:clamp(28px,5vw,72px)}
+.hero-copy .logo{width:min(440px,90%);filter:drop-shadow(0 6px 0 #0005)}
+.hero-copy h1{font-size:clamp(34px,5.2vw,56px);font-weight:900;margin:18px 0 14px;text-shadow:0 3px 0 #1a120c}
+.hero-copy p{font-size:clamp(17px,1.6vw,19px);max-width:34em;margin:0 0 24px;color:#f1e6cc}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 26px;border-radius:16px;font:800 19px Nunito,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.main{background:linear-gradient(#f6913f,var(--fox));color:#fff;box-shadow:0 5px 0 var(--fox2),0 10px 24px #0006}
+.btn.alt{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #b9a57c}
+.btn svg{width:26px;height:26px;flex:none}
+.note{font-size:14px;color:#d9cfb5;margin-top:12px}
+.hero-art{position:relative;align-self:end}
+.hero-art .crew{border-radius:28px 28px 0 0;border:5px solid #3b2a1f;border-bottom:0;box-shadow:0 -10px 40px #0007}
+.hero-art .phone{position:absolute;right:-10px;bottom:24px;width:34%;border-radius:22px;border:6px solid #1a120c;box-shadow:0 12px 30px #000a;transform:rotate(5deg)}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}.hero-copy{padding-bottom:8px;text-align:center}.hero-copy p{margin-inline:auto}.cta{justify-content:center}.hero-copy .logo{margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){.hero-art .phone{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:rotate(5deg) translateY(-8px)}}}
+
+.paper{background:var(--paper);color:var(--ink)}
+.sec-title{font-size:clamp(32px,4.4vw,48px);font-weight:900;margin-bottom:10px}
+.lead{max-width:40em;margin:0 0 28px;font-size:18px}
+.paper .lead{color:#4a3626}
+
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.shot{flex:0 0 min(260px,72vw);scroll-snap-align:start;margin:0}
+.shot img{border-radius:22px;border:6px solid #2a201b;box-shadow:0 8px 0 #0002}
+.shot figcaption{font-weight:800;margin-top:10px;font-size:16px}
+.shot figcaption span{display:block;font-weight:500;font-size:15px;color:#5a4636}
+.row{display:flex;gap:10px;align-items:center;margin-top:6px}
+.arrow{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font:800 22px Nunito;cursor:pointer}
+.arrow:focus-visible{outline:3px solid var(--fox);outline-offset:2px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;counter-reset:s}
+.step{background:#fff7e8;border:3px solid var(--ink);border-radius:20px;padding:0 0 18px;overflow:hidden;box-shadow:0 5px 0 #0002}
+.step img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:3px solid var(--ink)}
+.step h3{font-size:24px;padding:14px 18px 6px}
+.step p{margin:0;padding:0 18px;font-size:16px}
+
+.factions{background:linear-gradient(var(--forest2),var(--forest))}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.fac{border-radius:22px;padding:22px;background:#0003;border:3px solid #0004;position:relative}
+.fac h3{font-size:30px;margin-bottom:6px}
+.fac .tag{display:inline-block;font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px;color:#1a120c;margin-bottom:12px}
+.fac p{margin:0;color:#ece1c6;font-size:16px}
+.fac img{border-radius:12px;margin-top:14px;border:3px solid #0006}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.split .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split .pics img{border-radius:20px;border:6px solid #2a201b}
+.split .pics img:last-child{margin-top:40px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.facts div{background:#fff7e8;border:3px solid var(--ink);border-radius:16px;padding:12px;text-align:center}
+.facts b{display:block;font:900 clamp(32px,4vw,44px) Alegreya,serif;color:var(--fox2)}
+.facts span{font-size:14px;font-weight:700}
+ul.list{padding:0;margin:0;list-style:none;display:grid;gap:10px}
+ul.list li{padding-left:34px;position:relative}
+ul.list li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;background:var(--fox);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+
+.get-sec{background:radial-gradient(80% 120% at 50% 0%,#f6913f33,transparent 60%),var(--night);text-align:center}
+.get-sec .card{max-width:760px;margin:0 auto;background:var(--paper);color:var(--ink);border:5px solid #3b2a1f;border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 14px 40px #000a}
+.get-sec h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:10px}
+.get-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;text-align:left;margin-top:22px}
+@media(max-width:600px){.get-grid{grid-template-columns:1fr;text-align:center}.get-grid #qr{margin:0 auto}}
+#qr{width:184px;height:184px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px;display:grid;place-items:center;font-size:14px;color:#6a5a48}
+#qr img,#qr canvas{width:100%!important;height:auto!important}
+ol.how{margin:14px 0 0;padding-left:22px;font-size:16px}
+ol.how li{margin:4px 0}
+.soon{background:#e8742c22;border:2px dashed var(--fox2);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:14px}
+
+footer{background:#120d09;color:#bfb39a;font-size:15px;text-align:center;padding:28px 16px}
+footer img{height:54px;width:auto;margin:0 auto 10px}
+</style>
+</head>
+<body>
+<nav>
+  <img src="img/logo.webp" alt="Hexshot">
+  <div class="links"><a href="#ukazky">Ukázky</a><a href="#jak">Jak se hraje</a><a href="#frakce">Frakce</a><a href="#hra">Kampaň</a></div>
+  <a class="get" href="#stahnout">Stáhnout zdarma</a>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="hero-copy">
+      <img class="logo" src="img/logo.webp" alt="Hexshot">
+      <h1>Vyveď svůj kmen z lesa a dobij hrad za řekou</h1>
+      <p>Hexshot je rychlá strategie do kapsy. Vedeš krále po hexagonálních mapách, z karet stavíš tábory a věže, tvoje armáda pochoduje na nepřátelskou pevnost a ty kouzlíš tam, kde je bitva nejhustší. Jedna mise trvá pár minut.</p>
+      <div class="cta">
+        <a class="btn main" href="#stahnout"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v11.2l4-4 1.4 1.4L12 17l-5.4-5.4L8 10.2l4 4V3h0zM5 19h14v2H5z"/></svg>Stáhnout do mobilu</a>
+        <a class="btn alt" href="#ukazky">Podívat se na hru</a>
+      </div>
+      <div class="note">Zdarma pro Android · česky i anglicky</div>
+    </div>
+    <div class="hero-art">
+      <img class="crew" src="img/crew.webp" alt="Kocour, ptáček a hlodavec hrají u táboráku">
+      <img class="phone" src="img/g4.webp" alt="Bitva na hexové mapě v telefonu">
+    </div>
+  </div>
+</header>
+
+<section class="band paper" id="ukazky">
+  <div class="wrap">
+    <h2 class="sec-title">Takhle to vypadá v telefonu</h2>
+    <p class="lead">Obrázky jsou ze hry tak, jak běží na mobilu na výšku.</p>
+    <div class="shots" id="shots"></div>
+    <div class="row"><button class="arrow" id="prev" aria-label="Předchozí">‹</button><button class="arrow" id="next" aria-label="Další">›</button></div>
+  </div>
+</section>
+
+<section class="band paper" id="jak" style="background:var(--paper2)">
+  <div class="wrap">
+    <h2 class="sec-title">Jak se hraje</h2>
+    <p class="lead">Pět kroků od táboráku k padlé pevnosti.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band factions" id="frakce">
+  <div class="wrap">
+    <h2 class="sec-title">Čtyři kmeny, čtyři způsoby boje</h2>
+    <p class="lead" style="color:#e4d8bb">Každá frakce má vlastní balíček 22 karet, vlastního krále a jiný styl.</p>
+    <div class="fgrid" id="fgrid"></div>
+  </div>
+</section>
+
+<section class="band paper" id="hra">
+  <div class="wrap split">
+    <div>
+      <h2 class="sec-title">Kampaň, odměny a výzvy s přáteli</h2>
+      <div class="facts"><div><b>4</b><span>kapitoly</span></div><div><b>24</b><span>misí</span></div><div><b>4</b><span>kmeny</span></div></div>
+      <ul class="list">
+        <li><b>Kampaň za všechny kmeny.</b> Střepy Zlatého žaludu, Horské stezky, Drápošovo pokání a Šnečí vzpoura, každá kapitola za jinou frakci a s bossem na konci.</li>
+        <li><b>Karty rostou s tebou.</b> Z bitev sbíráš puclíky karet a vylepšuješ je až na úroveň 10.</li>
+        <li><b>Král s výbavou.</b> Za kovářské pláty mu kováš zbraň, zbroj, boty a talisman.</li>
+        <li><b>Multiplayer.</b> Co-op s kamarádem, 2 na 2 a souboj hráč proti hráči.</li>
+      </ul>
+    </div>
+    <div class="pics"><img src="img/reward.webp" alt="Okno odměny s puclíky karet"><img src="img/results.webp" alt="Statistiky po vítězství"></div>
+  </div>
+</section>
+
+<section class="band get-sec" id="stahnout">
+  <div class="card">
+    <h2>Stáhni si Hexshot</h2>
+    <p style="margin:0">Na telefonu s Androidem klepni na tlačítko. Na počítači naskenuj QR kód telefonem.</p>
+    <div class="get-grid">
+      <div id="qr">QR kód se ukáže s odkazem</div>
+      <div>
+        <a class="btn main" id="apk" href="#stahnout"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.6-2.8a.4.4 0 00-.7-.4l-1.6 2.8a9.8 9.8 0 00-7.8 0L7.5 6.3a.4.4 0 10-.7.4l1.6 2.8A9.2 9.2 0 003 17h18a9.2 9.2 0 00-3.4-7.5zM8 14.3a1 1 0 110-2 1 1 0 010 2zm8 0a1 1 0 110-2 1 1 0 010 2z"/></svg>Stáhnout pro Android</a>
+        <div class="soon" id="soon">Odkaz ke stažení tu bude za chvíli.</div>
+        <ol class="how">
+          <li>Stáhni soubor Hexshot (asi 83 MB).</li>
+          <li>Otevři ho. Když se telefon zeptá, povol instalaci z tohoto zdroje.</li>
+          <li>Klepni na Instalovat a hraj.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo.webp" alt="Hexshot">
+  Hexshot · NOXGAMES
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const APK = "https://github.com/weesterNOX/hexshot/releases/latest/download/Hexshot.apk";
+const shots = [
+  ["menu","Táborák kmenů","Hlavní menu: kampaň, balíček, obchod a multiplayer."],
+  ["g4","Bitva o brody","Král stojí u řeky, tábory posílají vojáky na hrad."],
+  ["g6","Vyber kartu","Každé kolo jedna karta ze tří: budova, jednotka, nebo schopnost."],
+  ["reward","Odměna","Mince, puclíky karet a body do battle passu."],
+  ["results","Vítězství","Statistiky bitvy a grafy po padlé pevnosti."]
+];
+const steps = [
+  ["crew","Veď krále","Táhni prstem a král jde po hexech. Na nepřátele v dosahu útočí sám, ty vybíráš, kde bude."],
+  ["c_b_dovecote","Vyber kartu","Každé kolo dostaneš tři karty a jednu si vezmeš. Tak si skládáš armádu, ekonomiku i obranu."],
+  ["c_pikes_birds","Stav tábory","Budovy cvičí vojáky, kteří sami pochodují po cestách k nepřátelskému hradu."],
+  ["c_arrows","Kouzli","Déšť šípů, Vichřice křídel, léčení, mráz. Schopnosti krále se nabíjejí a můžeš je nechat sesílat automaticky."],
+  ["c_cattower","Zboř pevnost","Zaber doly a vísky kvůli zlatu, prolom zdi a nepřátelský hrad padne."]
+];
+const facs = [
+  ["Kočky","Rychlé a dravé","#f6b04a","Silné armády na blízko, berserkři, jezdci. Jednotky běhají o 10 % rychleji.","c_guard"],
+  ["Ptáci","Střelci na dálku","#7ab8ef","Zprvu slabí a nečetní, časem uživí víc jednotek. Král střílí z luku a s každou úrovní je silnější.","c_gust"],
+  ["Hlodavci","Ekonomika a síla","#c9d26a","Roj laciných prakovníků, pasti na cestách a na konci velký křeček. O 20 % vyšší příjem.","c_r_hamster"],
+  ["Šneci","Kouzelníci","#b493dc","Král místo útoku léčí své jednotky. Vyvolávají slizy, jed a zpomalení.","c_magetower_snails"]
+];
+const $ = id => document.getElementById(id);
+$("shots").innerHTML = shots.map(s => `<figure class="shot"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"><figcaption>${s[1]}<span>${s[2]}</span></figcaption></figure>`).join("");
+$("steps").innerHTML = steps.map(s => `<article class="step"><img src="img/${s[0]}.webp" alt="" loading="lazy"><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join("");
+$("fgrid").innerHTML = facs.map(f => `<article class="fac"><h3>${f[0]}</h3><span class="tag" style="background:${f[2]}">${f[1]}</span><p>${f[3]}</p><img src="img/${f[4]}.webp" alt="" loading="lazy"></article>`).join("");
+const sc = $("shots");
+const step = d => sc.scrollBy({left: d * (sc.firstElementChild.offsetWidth + 18), behavior: "smooth"});
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+sc.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+sc.tabIndex = 0;
+if (APK) {
+  $("apk").href = APK;
+  $("soon").remove();
+  document.querySelectorAll('a[href="#stahnout"].btn.main, nav .get').forEach(a => a.href = APK);
+  try { $("qr").textContent = ""; new QRCode($("qr"), {text: APK, width: 300, height: 300, colorDark: "#2a201b", colorLight: "#ffffff"}); } catch (e) { $("qr").textContent = "QR kód se nepodařilo vytvořit"; }
+} else {
+  $("apk").setAttribute("aria-disabled", "true");
+  $("apk").style.opacity = .6;
+}
+}
+</script>
+</body>
+</html>
