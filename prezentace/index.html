@@ -5,82 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hexshot: prezentace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800;900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,700;0,800;0,900;1,700&family=Alegreya+SC:wght@700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2a201b;--paper:#f4ead3;--fox:#e8742c;--fox2:#c65a1a;--forest:#1f3a24;--night:#142417;--gold:#f6c94a}
+:root{--bg:#120d0a;--cream:#f6ead2;--muted:#cbb898;--gold:#f2b84b;--gold2:#ffd98a;--fox:#e8742c;--line:#f2b84b40}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#0d160f;overflow:hidden;font-family:Nunito,system-ui,sans-serif}
+html,body{margin:0;height:100%;background:#070504;overflow:hidden;font-family:Nunito,system-ui,sans-serif}
 #deck{position:fixed;inset:0;display:grid;place-items:center}
-.slide{position:absolute;width:1600px;height:900px;transform-origin:center;display:none;overflow:hidden;border-radius:6px}
-.slide.on{display:block;animation:in .45s ease}
-@keyframes in{from{opacity:0;transform:var(--fit) translateY(14px)}to{opacity:1;transform:var(--fit)}}
-@media(prefers-reduced-motion:reduce){.slide.on{animation:none}}
-.paper{background:#efe2c2 url(../img/leaves.webp) 0 0/420px;color:var(--ink)}
-.forest{background:linear-gradient(#142417e8,#142417c0 45%,#142417f0),url(../img/forest.webp) center/cover;color:#fff7e8}
-.moss{background:radial-gradient(70% 60% at 50% 0%,#5f7d3a66,#0000 70%),linear-gradient(#3d5a2c,#22371c);color:#fff7e8}
-.pad{position:absolute;inset:80px 96px}
-h1,h2,h3{font-family:Alegreya,Georgia,serif;margin:0;line-height:1.02}
-h2{font-size:76px;font-weight:900}
-.kick{font:800 22px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--fox2);margin-bottom:10px}
-.forest .kick,.moss .kick{color:var(--gold)}
-.div{width:360px;margin:8px 0 0 -10px}
-.lead{font-size:30px;line-height:1.4;margin:18px 0 0;max-width:30em}
-.cols{display:grid;gap:44px;align-items:center}
-.card{background:#fffaf0;border:4px solid #3b2514;border-radius:22px;box-shadow:0 8px 0 #3b25144d;color:var(--ink)}
-.phone{border-radius:34px;padding:10px;background:linear-gradient(145deg,#8a5a33,#5a3720 55%,#7a4c2a);box-shadow:0 12px 0 #0005}
-.phone img{display:block;width:100%;border-radius:25px;border:3px solid #2a1a10}
-ul.hex{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px;font-size:29px;line-height:1.35}
-ul.hex li{position:relative;padding-left:48px}
-ul.hex li::before{content:"";position:absolute;left:0;top:7px;width:28px;height:26px;background:var(--fox);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-ul.hex b{font-weight:800}
-.num{position:absolute;right:40px;bottom:26px;font:800 20px Nunito;opacity:.55}
-.foot{position:absolute;left:96px;bottom:28px;font:700 20px Nunito;opacity:.6}
-img{max-width:100%}
-.tag{display:inline-block;font:800 20px Nunito;padding:4px 16px;border-radius:99px;border:3px solid #3b2514;color:var(--ink)}
-/* title */
+.slide{position:absolute;width:1600px;height:900px;display:none;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#2a1d14 0%,var(--bg) 60%);color:var(--cream)}
+.slide.on{display:block}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:8;box-shadow:inset 0 0 220px 40px #000c}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;margin:0;line-height:.98;letter-spacing:-.01em}
+h2{font-size:86px;font-weight:900;color:var(--cream);text-shadow:0 4px 0 #0008}
+h2 em{font-style:italic;color:var(--gold2)}
+.kick{display:flex;align-items:center;gap:14px;font:800 22px "Alegreya SC",serif;letter-spacing:.16em;color:var(--gold);margin-bottom:18px}
+.kick::before{content:"";width:22px;height:20px;background:var(--gold);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.kick i{font-style:normal;opacity:.55;margin-left:auto;font-family:Nunito;letter-spacing:.06em;font-size:18px}
+.article{font-size:27px;line-height:1.5;color:#eadcc0;margin:26px 0 0;max-width:24em}
+.article::first-letter{float:left;font:900 86px/0.82 Alegreya,serif;color:var(--gold);margin:8px 12px 0 0}
+.article b{color:var(--cream)}
+.rule{height:2px;background:linear-gradient(90deg,var(--gold),#0000);margin:30px 0;width:70%}
+.art{position:absolute;top:0;bottom:0;width:560px;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+.on .art img{animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.12) translateY(10px)}to{transform:scale(1)}}
+.art.r{right:0}.art.l{left:0}
+.art.r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,#120d0a99 18%,#0000 45%)}
+.art.l::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--bg) 0%,#120d0a99 18%,#0000 45%)}
+.copy{position:absolute;top:90px;bottom:120px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.facts{display:flex;gap:18px;margin-top:6px}
+.fact{flex:1;padding:18px 20px 16px;border:2px solid var(--line);border-radius:18px;background:linear-gradient(#ffffff0d,#ffffff03)}
+.fact b{display:block;font:900 64px/1 Alegreya,serif;color:var(--gold2);text-shadow:0 3px 0 #0006}
+.fact span{display:block;font:700 19px/1.3 Nunito;color:var(--muted);margin-top:6px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:5px;background:#ffffff14;z-index:10}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--fox),var(--gold))}
+.chap{position:absolute;left:96px;bottom:28px;z-index:10;font:700 17px Nunito;letter-spacing:.1em;text-transform:uppercase;color:#cbb89888}
+.chap b{color:var(--gold)}
+.on .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.on .d1{animation-delay:.12s}.on .d2{animation-delay:.24s}.on .d3{animation-delay:.36s}.on .d4{animation-delay:.48s}.on .d5{animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@media(prefers-reduced-motion:reduce){.on .rise,.on .art img{animation:none}}
+
 .title #stage3d{position:absolute;inset:0;background:#2f4a26 url(../img/band.webp) 72% 60%/cover}
 .title #stage3d canvas{width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .8s}
 .title #stage3d.live canvas{opacity:1}
-.title .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#140d08e6 0%,#140d08b3 30%,#140d0800 55%),linear-gradient(0deg,#140d0880,#140d0800 30%)}
-.title .pad{z-index:1}
-.title .logo{width:520px;filter:drop-shadow(0 8px 0 #0006)}
-/* inspiration */
-.insp{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
-.insp .card{padding:30px 30px 26px;position:relative}
-.insp h3{font-size:44px}
-.insp .what{font:800 20px Nunito;color:var(--fox2);text-transform:uppercase;letter-spacing:.08em;margin:6px 0 14px}
-.insp p{font-size:25px;line-height:1.4;margin:0}
-.insp .took{margin-top:18px;padding-top:16px;border-top:3px dashed #3b251455;font-size:23px}
-.insp .took b{color:#2f6b2a}
-.plus{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:34px;font:900 40px Alegreya,serif}
-.plus span{padding:8px 22px;border-radius:16px;background:var(--fox);color:#fff;box-shadow:0 5px 0 var(--fox2)}
-/* loop */
-.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:44px}
-.loop .card{padding:0 0 20px;overflow:hidden;position:relative}
-.loop img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:3px solid #3b2514;display:block}
-.loop h3{font-size:32px;padding:16px 18px 6px}
-.loop p{margin:0;padding:0 18px;font-size:21px;line-height:1.35;color:#3f2f22}
-.loop .n{position:absolute;top:10px;left:10px;width:52px;height:48px;display:grid;place-items:center;font:900 28px Alegreya;color:#fff;background:var(--fox);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-.arrowline{margin-top:30px;font-size:27px;text-align:center}
-/* factions */
-.facs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
-.facs .card{overflow:hidden}
-.facs .hero{background:var(--c);border-bottom:4px solid #3b2514}
-.facs .hero img{display:block;width:100%;aspect-ratio:64/34;object-fit:cover}
-.facs .body{padding:18px 20px 22px}
-.facs h3{font-size:40px}
-.facs .tag{background:var(--c);margin:8px 0 12px;font-size:18px}
-.facs p{margin:0;font-size:21px;line-height:1.38;color:#3f2f22}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
-.stats .card{padding:22px;text-align:center}
-.stats b{display:block;font:900 72px Alegreya,serif;color:var(--fox2);line-height:1}
-.stats span{font:800 22px Nunito}
-.hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:700 14px Nunito;color:#fff9;background:#0008;padding:6px 14px;border-radius:99px;transition:opacity .4s;pointer-events:none}
-#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#0d160ff2;color:#f4ead3;font:500 18px/1.5 Nunito;padding:16px 26px;border-top:3px solid var(--fox);display:none}
+.title .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0d0906f0 0%,#0d0906b0 30%,#0d090600 56%),linear-gradient(0deg,#0d0906cc,#0d090600 34%)}
+.title .logo{width:560px;filter:drop-shadow(0 10px 0 #0007)}
+.title .tagline{font:italic 700 40px/1.2 Alegreya,serif;color:var(--cream);margin:22px 0 0;max-width:15em;text-shadow:0 3px 0 #0009}
+.pill{display:inline-flex;gap:12px;align-items:center;margin-top:30px;padding:10px 22px;border-radius:99px;border:2px solid var(--line);background:#0006;font:800 20px Nunito;color:var(--gold2)}
+
+.trio{position:absolute;inset:250px 80px 100px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.src{position:relative;border-radius:24px;overflow:hidden;border:2px solid var(--line);background:#0008}
+.src .pic{position:absolute;inset:0}
+.src .pic img{width:100%;height:100%;object-fit:cover}
+.src .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 10%,#0d0906ee 62%)}
+.src .txt{position:absolute;left:0;right:0;bottom:0;padding:26px 28px}
+.src .from{font:800 18px "Alegreya SC",serif;letter-spacing:.14em;color:var(--gold)}
+.src h3{font-size:50px;margin:6px 0 10px}
+.src p{margin:0;font-size:22px;line-height:1.42;color:#eadcc0}
+.src p b{color:var(--cream)}
+.src .big{position:absolute;top:14px;right:22px;font:900 120px/1 Alegreya,serif;color:#ffffff26}
+
+.steps{display:grid;gap:14px;margin-top:30px}
+.stp{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;padding:10px 18px 10px 10px;border-radius:18px;border:2px solid var(--line);background:linear-gradient(90deg,#ffffff0f,#ffffff02)}
+.stp img{width:96px;height:72px;object-fit:cover;border-radius:12px}
+.stp h3{font-size:31px}
+.stp h3 small{font:800 18px Nunito;color:var(--gold);margin-right:10px}
+.stp p{margin:2px 0 0;font-size:20px;color:var(--muted)}
+
+.phone{position:absolute;width:360px;border-radius:40px;padding:11px;background:linear-gradient(145deg,#3a2a1f,#15100c);box-shadow:0 30px 80px #000c,0 0 0 2px #f2b84b55}
+.phone img{display:block;width:100%;border-radius:30px}
+.bgblur{position:absolute;inset:-40px;background:url(../img/g4.webp) center/cover;filter:blur(26px) saturate(1.2) brightness(.35)}
+
+.tribes{position:absolute;inset:260px 80px auto;align-items:start;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tribe{position:relative;border-radius:24px;overflow:hidden;border:2px solid var(--c);background:#1a120d}
+.tribe .top{background:var(--c)}
+.tribe img{display:block;width:100%;aspect-ratio:64/52;object-fit:cover;object-position:50% 30%}
+.tribe .b{padding:16px 22px}
+.tribe h3{font-size:42px}
+.tribe .stat{font:900 54px/1 Alegreya,serif;color:var(--c);margin:10px 0 2px}
+.tribe .lbl{font:800 16px Nunito;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tribe p{margin:12px 0 6px;font-size:21px;line-height:1.38;color:#e2d4b8}
+
+.chapters{position:absolute;inset:300px 80px 100px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ch{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+.ch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ch::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 25%,#0d0906f2 78%)}
+.ch .t{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.ch .n{font:900 22px "Alegreya SC",serif;color:var(--gold);letter-spacing:.12em}
+.ch h3{font-size:32px;margin:4px 0}
+.ch span{font:700 17px/1.35 Nunito;color:var(--muted)}
+
+.tech{position:absolute;inset:410px 80px auto;align-items:start;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{border:2px solid var(--line);border-radius:22px;padding:30px 30px 34px;background:linear-gradient(#ffffff0d,#ffffff02)}
+.tcard b{display:block;font:900 64px/1 Alegreya,serif;color:var(--gold2)}
+.tcard h3{font-size:30px;margin:12px 0 8px}
+.tcard p{margin:0;font-size:22px;line-height:1.42;color:var(--muted)}
+
+.qr{background:#f6ead2;border-radius:24px;padding:18px;box-shadow:0 20px 60px #000c}
+
+.hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:700 14px Nunito;color:#fff9;background:#000a;padding:6px 14px;border-radius:99px;transition:opacity .4s;pointer-events:none;z-index:20}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#0b0806f2;color:#f4ead3;font:500 18px/1.5 Nunito;padding:16px 26px;border-top:3px solid var(--gold);display:none;z-index:20}
 #notes.on{display:block}
 #notes b{color:var(--gold)}
-.nav{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:#0006;color:#fff;font:800 26px Nunito;cursor:pointer;opacity:.35}
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:#0007;color:#fff;font:800 26px Nunito;cursor:pointer;opacity:.3;z-index:20}
 .nav:hover,.nav:focus-visible{opacity:1}
 #prev{left:10px}#next{right:10px}
 </style>
@@ -88,171 +116,136 @@ img{max-width:100%}
 <body>
 <div id="deck">
 
-<!-- 1 -->
-<section class="slide forest title" data-notes="Ahoj, tohle je Hexshot, moje hra z jamu. Mobilní strategie na výšku: lesní kmeny zvířat bojují o Střepy Zlatého žaludu. Za pět minut projdu, odkud jsem bral inspiraci, jak se hraje a co všechno v ní je. Na konci je odkaz, ať si to můžete hned zahrát.">
+<section class="slide title" data-chap="Úvod" data-notes="Ahoj, tohle je Hexshot, moje hra z jamu. Mobilní strategie na výšku, kde lesní kmeny zvířat bojují o Střepy Zlatého žaludu. Za pět minut projdu svět, inspiraci, jak se hraje, kmeny a co je kolem bitev. Na konci je odkaz, ať si to hned zahrajete.">
   <div id="stage3d" role="img" aria-label="Kapela kocoura, ptáčka a mývala hraje u táboráku"></div><div class="shade"></div>
-  <div class="pad" style="display:flex;flex-direction:column;justify-content:center;max-width:720px">
-    <img class="logo" src="../img/logo.webp" alt="Hexshot">
-    <p class="lead" style="font-size:34px;color:#f1e6cc">Mobilní strategie na hexech: veď krále, stav z karet tábory a zbourej nepřátelskou pevnost.</p>
-    <p style="font:800 24px Nunito;color:var(--gold);margin-top:28px">Ondra · Noxgames jam · prosinec 2026</p>
+  <div class="copy" style="left:96px;width:720px">
+    <img class="logo rise" src="../img/logo.webp" alt="Hexshot">
+    <p class="tagline rise d1">Veď krále, stav z karet tábory a zbourej hrad za řekou.</p>
+    <div><span class="pill rise d2">Ondra · Noxgames jam · prosinec 2026</span></div>
   </div>
-  <div class="num">1</div>
 </section>
 
-<!-- 2 -->
-<section class="slide paper" data-notes="Hexshot je kombinace tří her. Z Hexapolisu jsem vzal hexovou mapu a zabírání území: doly a vísky dávají zlato. Z Kingshotu krále, kterého vedeš prstem po mapě, sám útočí a roste s levely a výbavou. A z Warcraft 3 mapy Direct Strike to hlavní: postavíš budovu a ta sama posílá vojáky, kteří pochodují na nepřátelský hrad. Ty neřídíš jednotky, rozhoduješ, co postavíš a kde stojí král.">
-  <div class="pad">
-    <div class="kick">Odkud to je</div>
-    <h2>Tři hry v jedné</h2>
-    <img class="div" src="../img/divider.webp" alt="">
-    <div class="insp">
-      <div class="card"><h3>Hexapolis</h3><div class="what">hexová strategie</div><p>Mapa z hexů, terén, zabírání území.</p><p class="took"><b>Vzal jsem:</b> hexovou mapu, doly a vísky za zlato, řeky a lesy.</p></div>
-      <div class="card"><h3>Kingshot</h3><div class="what">mobilní hra o králi</div><p>Hrdina na mapě, který roste a sbírá výbavu.</p><p class="took"><b>Vzal jsem:</b> krále, kterého vedeš prstem, levely, schopnosti a kovanou výbavu.</p></div>
-      <div class="card"><h3>WC3 Direct Strike</h3><div class="what">mapa do Warcraftu 3</div><p>Budovy samy chrlí vojáky, kteří jdou na nepřítele.</p><p class="took"><b>Vzal jsem:</b> tábory, které posílají jednotky po cestách na hrad. Ty neklikáš na vojáky.</p></div>
+<section class="slide" data-chap="Svět" data-notes="Krátce svět. Šestilesí. Ve Velkém dubu svítil Zlatý žalud a dával sílu všem kmenům. Pak do něj udeřil blesk, žalud se rozbil a střepy se rozletěly po lese. Ptačí aliance Velkoorla Drápoše les obsadila a začala válka. Kdo blesk seslal, se dozvíte v kampani.">
+  <div class="art l" style="width:520px"><img src="img/f1_oak.webp" alt=""></div>
+  <div class="art r" style="width:520px"><img src="img/f2_storm.webp" alt=""></div>
+  <div class="copy" style="left:560px;right:560px;align-items:center">
+    <div class="kick rise">Svět hry</div>
+    <h2 class="rise d1" style="text-align:center">Blesk rozbil<br><em>Zlatý žalud</em></h2>
+    <p class="article rise d2" style="font-size:25px">Ve Velkém dubu svítil Zlatý žalud a dával sílu všem kmenům Šestilesí. Pak udeřil blesk. Střepy se rozletěly po lese a <b>čtyři kmeny se o ně perou</b>. Kdo blesk seslal? To odhalí kampaň.</p>
+  </div>
+</section>
+
+<section class="slide" data-chap="Inspirace" data-notes="Hexshot je kombinace tří her. Z Hexapolisu hexová mapa a zabírání území: doly a vísky dávají zlato. Z Kingshotu král, kterého vedeš prstem po mapě, sám útočí a roste s levely a výbavou. Z Warcraft 3 mapy Direct Strike to hlavní: postavíš budovu a ta sama posílá vojáky na nepřátelský hrad. Ty neřídíš jednotky, rozhoduješ, co postavíš a kde stojí král.">
+  <div style="position:absolute;left:80px;top:80px;right:80px">
+    <div class="kick rise">Odkud to je</div>
+    <h2 class="rise d1">Tři hry, <em>jeden Hexshot</em></h2>
+  </div>
+  <div class="trio">
+    <div class="src rise d2"><div class="pic"><img src="../img/g4.webp" alt="" style="object-position:50% 45%"></div><div class="big">1</div><div class="txt"><div class="from">z Hexapolisu</div><h3>Hexová mapa</h3><p>Terén z hexů, řeky a lesy. Zlato dávají <b>doly a vísky</b>, které musíš zabrat a udržet.</p></div></div>
+    <div class="src rise d3"><div class="pic"><img src="img/f5_rafan.webp" alt="" style="object-position:50% 20%"></div><div class="big">2</div><div class="txt"><div class="from">z Kingshotu</div><h3>Král na mapě</h3><p>Hrdina, kterého <b>vedeš prstem</b>. Sám útočí, sbírá levely, schopnosti a kovanou výbavu.</p></div></div>
+    <div class="src rise d4"><div class="pic"><img src="img/e2_feast.webp" alt="" style="object-position:50% 70%"></div><div class="big">3</div><div class="txt"><div class="from">z WC3 Direct Strike</div><h3>Armáda sama</h3><p>Postavíš tábor a ten <b>sám posílá vojáky</b> po cestách na hrad. Žádné klikání na jednotky.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-chap="Jak se hraje" data-notes="Jedna mise trvá pár minut a smyčka má pět kroků. Vedeš krále po hexech, na nepřátele útočí sám. Každé kolo dostaneš tři karty a jednu si vezmeš. Budovy cvičí vojáky, kteří sami pochodují. Kouzlíš tam, kde je bitva nejhustší. A cíl: zbourat nepřátelskou pevnost dřív, než padne tvoje.">
+  <div class="art l"><img src="img/f3_hrom.webp" alt=""></div>
+  <div class="copy" style="left:620px;right:96px">
+    <div class="kick rise">Jak se hraje <i>pár minut na misi</i></div>
+    <h2 class="rise d1">Pět tahů <em>k padlé pevnosti</em></h2>
+    <div class="steps">
+      <div class="stp rise d1"><img src="../img/crew.webp" alt=""><div><h3><small>01</small>Veď krále</h3><p>Táhni prstem po hexech, král útočí sám.</p></div></div>
+      <div class="stp rise d2"><img src="../img/c_b_dovecote.webp" alt=""><div><h3><small>02</small>Vyber kartu</h3><p>Každé kolo jedna ze tří: budova, jednotka, kouzlo.</p></div></div>
+      <div class="stp rise d3"><img src="../img/c_pikes_birds.webp" alt=""><div><h3><small>03</small>Stav tábory</h3><p>Vojáci sami pochodují po cestách na hrad.</p></div></div>
+      <div class="stp rise d4"><img src="../img/c_arrows.webp" alt=""><div><h3><small>04</small>Kouzli</h3><p>Schopnosti krále se nabíjejí, jdou i na AUTO.</p></div></div>
+      <div class="stp rise d5"><img src="../img/c_cattower.webp" alt=""><div><h3><small>05</small>Zboř pevnost</h3><p>Prolom zdi a hrad se rozpadne v trosky.</p></div></div>
     </div>
-    <div class="plus"><span>hexy</span>+<span>král</span>+<span>automatická armáda</span>=<span style="background:#2f6b2a;box-shadow:0 5px 0 #1d4a1a">Hexshot</span></div>
   </div>
-  <div class="num">2</div>
 </section>
 
-<!-- 3 -->
-<section class="slide moss" data-notes="Jedna mise trvá pár minut a smyčka má pět kroků. Vedeš krále po hexech, na nepřátele v dosahu útočí sám. Každé kolo dostaneš tři karty a jednu si vezmeš: budovu, jednotku nebo schopnost. Budovy cvičí vojáky, kteří sami pochodují po cestách. Krále používáš na kouzla tam, kde je bitva nejhustší. A cíl: prolomit zdi a zbourat nepřátelskou pevnost dřív, než padne tvoje.">
-  <div class="pad">
-    <div class="kick">Jak se hraje</div>
-    <h2>Smyčka jedné mise</h2>
-    <img class="div" src="../img/divider.webp" alt="">
-    <div class="loop">
-      <div class="card"><span class="n">1</span><img src="../img/crew.webp" alt=""><h3>Veď krále</h3><p>Táhni prstem, král jde po hexech a útočí sám.</p></div>
-      <div class="card"><span class="n">2</span><img src="../img/c_b_dovecote.webp" alt=""><h3>Vyber kartu</h3><p>Každé kolo 1 ze 3: budova, jednotka, nebo schopnost.</p></div>
-      <div class="card"><span class="n">3</span><img src="../img/c_pikes_birds.webp" alt=""><h3>Stav tábory</h3><p>Budovy cvičí vojáky, ti sami pochodují po cestách.</p></div>
-      <div class="card"><span class="n">4</span><img src="../img/c_arrows.webp" alt=""><h3>Kouzli</h3><p>Schopnosti krále se nabíjejí, jdou i na AUTO.</p></div>
-      <div class="card"><span class="n">5</span><img src="../img/c_cattower.webp" alt=""><h3>Zboř pevnost</h3><p>Prolom zdi a hrad padne. Partie trvá pár minut.</p></div>
+<section class="slide" data-chap="Mapa" data-notes="Mapa je na výšku: ty dole, nepřítel nahoře. Zlato jde z dolů a myších vísek, které musíš držet. Terén hraje roli: les krále zpomalí o deset procent, brody jsou úzká hrdla, kolem kterých se bojuje. V lese číhají banditi. A z karet si stavíš obranu: věže, pasti, katapulty.">
+  <div class="bgblur"></div>
+  <div class="phone rise d1" style="right:330px;top:70px;transform:rotate(-4deg)"><img src="../img/g4.webp" alt="Bitva u brodů"></div>
+  <div class="phone rise d2" style="right:70px;top:110px;transform:rotate(5deg)"><img src="../img/g6.webp" alt="Výběr karty"></div>
+  <div class="copy" style="left:96px;width:640px">
+    <div class="kick rise">Mapa a ekonomika</div>
+    <h2 class="rise d1">Kdo drží <em>brody</em>, ten vládne</h2>
+    <p class="article rise d2">Hraje se na výšku: ty dole, nepřítel nahoře, mezi hrady řeka. Zlato dávají <b>doly a myší vísky</b> a ty musíš udržet. V lese číhají banditi a každý brod je úzké hrdlo.</p>
+    <div class="rule"></div>
+    <div class="facts rise d3">
+      <div class="fact"><b>−10 %</b><span>rychlost krále v lese</span></div>
+      <div class="fact"><b>1 ze 3</b><span>karta v každém kole</span></div>
     </div>
-    <p class="arrowline">Hráč nedělá mikromanagement. Rozhoduje <b>co</b> postaví a <b>kde</b> stojí král.</p>
   </div>
-  <div class="num">3</div>
 </section>
 
-<!-- 4 -->
-<section class="slide paper" data-notes="Mapa je hexová, na výšku, ty dole, nepřítel nahoře. Zlato jde ze dolů a z vísek, které musíš držet. Terén hraje roli: les krále zpomalí o deset procent, řeky a brody tvoří úzká místa, kolem kterých se bojuje. Mezi tím jsou banditi a neutrální tábory. Kartou si buduješ ekonomiku, armádu nebo obranu: věže, pasti, katapulty.">
-  <div class="pad">
-    <div class="cols" style="grid-template-columns:1fr 380px 380px;height:100%">
+<section class="slide" data-chap="Kmeny" data-notes="Každý kmen hraje jinak. Kočky jsou rychlé a silné na blízko, jednotky běhají o deset procent rychleji. Ptáci jsou střelci, zpočátku slabí, ale král střílí z luku, který s každou úrovní sílí. Hlodavci mají o dvacet procent vyšší příjem, roj prakovníků a obrněného křečka. Šneci jsou kouzelníci, jejich král místo útoku léčí. Každý kmen má 22 vlastních karet a vlastní bitevní hudbu.">
+  <div style="position:absolute;left:80px;top:80px;right:80px">
+    <div class="kick rise">Čtyři kmeny <i>22 karet každý</i></div>
+    <h2 class="rise d1">Stejná mapa, <em>čtyři války</em></h2>
+  </div>
+  <div class="tribes">
+    <div class="tribe rise d1" style="--c:#f6b04a"><div class="top"><img src="../img/f/cats.webp" alt=""></div><div class="b"><h3>Kočky</h3><div class="stat">+10 %</div><div class="lbl">rychlost jednotek</div><p>Berserkři a kušiníci. Král se v boji roztočí jako vír.</p></div></div>
+    <div class="tribe rise d2" style="--c:#7ab8ef"><div class="top"><img src="../img/f/birds.webp" alt=""></div><div class="b"><h3>Ptáci</h3><div class="stat">Luk</div><div class="lbl">král sílí s úrovní</div><p>Střelci z dálky. Déšť šípů a Vichřice křídel.</p></div></div>
+    <div class="tribe rise d3" style="--c:#c9d26a"><div class="top"><img src="../img/f/chinchillas.webp" alt=""></div><div class="b"><h3>Hlodavci</h3><div class="stat">+20 %</div><div class="lbl">příjem zlata</div><p>Roj prakovníků, pasti na cestách a obrněný křeček.</p></div></div>
+    <div class="tribe rise d4" style="--c:#b493dc"><div class="top"><img src="../img/f/snails.webp" alt=""></div><div class="b"><h3>Šneci</h3><div class="stat">Léčí</div><div class="lbl">král místo útoku</div><p>Slizy, jed a zmražení. Pomalí, ale vytrvalí.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-chap="Progrese" data-notes="Král je hlavní postava. V bitvě sbírá zkušenosti a s levely sílí, schopnosti se nabíjejí a jdou zapnout na automatické sesílání. Mezi misemi mu za kovářské pláty kováš zbraň, zbroj, boty a talisman a s rankem odemyká pasivky. Karty se taky vylepšují: z bitev padají puclíky a kartu dostaneš až na úroveň deset.">
+  <div class="art r"><img src="img/m2_crown.webp" alt=""></div>
+  <div class="copy" style="left:96px;width:860px">
+    <div class="kick rise">Progrese</div>
+    <h2 class="rise d1">Král roste <em>s každou bitvou</em></h2>
+    <p class="article rise d2">V bitvě sbírá zkušenosti a schopnosti, které se samy nabíjejí. Mezi misemi mu <b>kováš výbavu</b> z plátů a rank odemyká pasivky. Karty vylepšuješ puclíky z odměn.</p>
+    <div class="rule"></div>
+    <div class="facts rise d3">
+      <div class="fact"><b>10</b><span>úrovní každé karty</span></div>
+      <div class="fact"><b>4</b><span>kusy výbavy krále</span></div>
+      <div class="fact"><b>4</b><span>pasivky za rank</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chap="Kampaň" data-notes="Kolem bitev je kampaň: čtyři kapitoly, každá za jiný kmen a s bossem na konci, dohromady 24 misí s příběhem a vypravěčem. Začínáš za kočky proti Drápošově Ptačí alianci, pak činčily v horách, pak ptáci proti šnečí kněžně Hlence a nakonec šnečí vzpoura. Po misi přijde odměna: mince, puclíky karet, pláty a body do battle passu. A multiplayer: co-op, dva na dva a PvP. Celé česky i anglicky.">
+  <div style="position:absolute;left:80px;top:80px;right:80px;display:grid;grid-template-columns:1fr 580px;gap:40px;align-items:end">
+    <div><div class="kick rise">Kampaň a multiplayer <i>24 misí</i></div><h2 class="rise d1" style="font-size:72px">Čtyři kapitoly,<br><em>čtyři bossové</em></h2></div>
+    <p class="rise d2" style="font-size:23px;line-height:1.45;color:#eadcc0;margin:0">Každá kapitola za jiný kmen, s příběhem a vypravěčem. Po bitvě odměny, battle pass a obchod. A k tomu <b style="color:var(--cream)">co-op, 2 na 2 a PvP</b>.</p>
+  </div>
+  <div class="chapters">
+    <div class="ch rise d1"><img src="img/f4_mice.webp" alt=""><div class="t"><div class="n">I · Kočky</div><h3>Střepy Zlatého žaludu</h3><span>Král Rafan proti Drápošově Ptačí alianci</span></div></div>
+    <div class="ch rise d2"><img src="img/e4_peaks.webp" alt=""><div class="t"><div class="n">II · Hlodavci</div><h3>Horské stezky</h3><span>Horské činčily na cestě k Orlímu hnízdu</span></div></div>
+    <div class="ch rise d3"><img src="img/m4_drapos.webp" alt=""><div class="t"><div class="n">III · Ptáci</div><h3>Drápošovo pokání</h3><span>Drápoš vede ptáky proti šnečí kněžně</span></div></div>
+    <div class="ch rise d4"><img src="img/e6_hlenka.webp" alt=""><div class="t"><div class="n">IV · Šneci</div><h3>Šnečí vzpoura</h3><span>Ulrich proti kněžně Hlence, poslední střepy</span></div></div>
+  </div>
+</section>
+
+<section class="slide" data-chap="Pod kapotou" data-notes="Technicky: hra běží na našem NoxEnginu. Simulace je v Rustu a je deterministická, takže replaye a multiplayer sedí na tick. Obsah a balanc jsou v datech, laděné bot proti botovi. Modely jsou z Blenderu. Na každou mechaniku je test. A výstup: APK pro Android a verze do prohlížeče, takže to jde i na iPhonu.">
+  <div style="position:absolute;left:80px;top:90px;right:80px">
+    <div class="kick rise">Pod kapotou</div>
+    <h2 class="rise d1">Postavené na <em>NoxEnginu</em></h2>
+    <p class="rise d2" style="font-size:25px;color:#eadcc0;margin:22px 0 0;max-width:46em">Simulace v Rustu, obsah v datech, 3D z Blenderu. Jedna hra, tři platformy.</p>
+  </div>
+  <div class="tech">
+    <div class="tcard rise d2"><b>1 tick</b><h3>Deterministická simulace</h3><p>Replaye i multiplayer sedí na tick. Balanc laděný bitvami bot proti botovi.</p></div>
+    <div class="tcard rise d3"><b>148</b><h3>Testů na mechaniky</h3><p>Každá schopnost a pravidlo má test, celá mise má zlatý replay.</p></div>
+    <div class="tcard rise d4"><b>3</b><h3>Platformy</h3><p>Android APK, prohlížeč na počítači i na iPhonu. Kvalita grafiky nízká, střední, vysoká.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-chap="Konec" data-notes="A to je vše. Hru si stáhnete na Android z webu, nebo ji hned zahrajete v prohlížeči, i na iPhonu. Budu rád za zpětnou vazbu, hlavně na balanc kmenů. Díky!">
+  <div class="art r" style="width:640px"><img src="img/m5_brothers.webp" alt=""></div>
+  <div class="copy" style="left:96px;width:820px">
+    <img class="rise" src="../img/logo.webp" alt="Hexshot" style="width:380px;filter:drop-shadow(0 8px 0 #0007)">
+    <h2 class="rise d1" style="margin-top:26px">Zahrajte si <em>hned teď</em></h2>
+    <div style="display:flex;gap:34px;align-items:center;margin-top:30px" class="rise d2">
+      <div class="qr"><div id="qr" style="width:220px;height:220px"></div></div>
       <div>
-        <div class="kick">Mapa a ekonomika</div>
-        <h2>Hexy, doly a brody</h2>
-        <img class="div" src="../img/divider.webp" alt="">
-        <ul class="hex">
-          <li><b>Na výšku:</b> ty dole, nepřítel nahoře, cesty mezi hrady.</li>
-          <li><b>Zlato</b> z dolů a myších vísek, které musíš udržet.</li>
-          <li><b>Terén:</b> les zpomalí krále o 10 %, brody a řeky jsou úzká hrdla.</li>
-          <li><b>Banditi:</b> lasice, husy a kanci číhají v lese.</li>
-          <li><b>Obrana z karet:</b> věže, pasti, katapulty, mrazivá věž.</li>
-        </ul>
-      </div>
-      <div class="phone"><img src="../img/g4.webp" alt="Bitva u brodů"></div>
-      <div class="phone"><img src="../img/g6.webp" alt="Výběr karty"></div>
-    </div>
-  </div>
-  <div class="num">4</div>
-</section>
-
-<!-- 5 -->
-<section class="slide forest" data-notes="Každý kmen hraje jinak. Kočky jsou rychlé a silné na blízko, jednotky běhají o deset procent rychleji. Ptáci jsou střelci: zpočátku slabí, ale budovy časem uživí víc jednotek a král střílí z luku, který s levely sílí. Hlodavci mají o dvacet procent vyšší příjem, laciné prakovníky, pasti a obrněného křečka. Šneci jsou kouzelníci, jejich král místo útoku léčí a vyvolávají slizy, jed a zpomalení. Každý kmen má 22 vlastních karet.">
-  <div class="pad">
-    <div class="kick">Frakce</div>
-    <h2>Čtyři kmeny, čtyři styly</h2>
-    <img class="div" src="../img/divider.webp" alt="">
-    <div class="facs">
-      <div class="card" style="--c:#f6b04a"><div class="hero"><img src="../img/f/cats.webp" alt=""></div><div class="body"><h3>Kočky</h3><span class="tag">Rychlé a dravé</span><p>Berserkři, kušiníci, katapulty. Jednotky o 10 % rychlejší, král s Vírem čepele.</p></div></div>
-      <div class="card" style="--c:#7ab8ef"><div class="hero"><img src="../img/f/birds.webp" alt=""></div><div class="body"><h3>Ptáci</h3><span class="tag">Střelci na dálku</span><p>Zprvu slabí, časem víc jednotek. Král lukostřelec, Déšť šípů, Vichřice křídel.</p></div></div>
-      <div class="card" style="--c:#c9d26a"><div class="hero"><img src="../img/f/chinchillas.webp" alt=""></div><div class="body"><h3>Hlodavci</h3><span class="tag">Ekonomika a síla</span><p>+20 % příjmu, roj prakovníků, pasti na cestách a obrněný křeček.</p></div></div>
-      <div class="card" style="--c:#b493dc"><div class="hero"><img src="../img/f/snails.webp" alt=""></div><div class="body"><h3>Šneci</h3><span class="tag">Kouzelníci</span><p>Král léčí místo útoku. Slizy, jed, zmražení. Pomalí, ale vytrvalí.</p></div></div>
-    </div>
-    <p style="font-size:26px;margin-top:28px;color:#e4d8bb">Každý kmen: vlastní balíček 22 karet, vlastní král a vlastní hudba do bitvy.</p>
-  </div>
-  <div class="num">5</div>
-</section>
-
-<!-- 6 -->
-<section class="slide paper" data-notes="Král je hlavní postava. Sám útočí, sbírá zkušenosti a s levely sílí. Má schopnosti, které se nabíjejí; jde je zapnout na automatické sesílání. Mezi misemi mu za kovářské pláty kováš zbraň, zbroj, boty a talisman a s rankem odemyká pasivky. Karty se taky vylepšují: z bitev padají puclíky karet a kartu dostaneš až na úroveň 10.">
-  <div class="pad">
-    <div class="cols" style="grid-template-columns:1fr 1fr;height:100%">
-      <div>
-        <div class="kick">Progrese</div>
-        <h2>Král a karty rostou</h2>
-        <img class="div" src="../img/divider.webp" alt="">
-        <ul class="hex">
-          <li><b>Král v bitvě:</b> auto-útok, zkušenosti a levely, schopnosti s cooldownem a režim AUTO.</li>
-          <li><b>Výbava:</b> za kovářské pláty zbraň, zbroj, boty a talisman.</li>
-          <li><b>Rank krále</b> odemyká pasivky (6, 14, 24, 36).</li>
-          <li><b>Karty</b> se z puclíků vylepšují až na úroveň 10.</li>
-        </ul>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start">
-        <div class="phone"><img src="../img/reward.webp" alt="Odměna"></div>
-        <div class="phone" style="margin-top:70px"><img src="../img/results.webp" alt="Výsledky"></div>
+        <p style="font:800 32px Nunito;color:var(--gold2);margin:0">weesternox.github.io/hexshot</p>
+        <p style="font-size:24px;color:#eadcc0;margin:12px 0 0;line-height:1.45">Android ke stažení,<br>iPhone a počítač v prohlížeči.</p>
+        <p style="font:italic 700 28px Alegreya,serif;color:var(--cream);margin:18px 0 0">Díky! Zpětnou vazbu hlavně na balanc kmenů.</p>
       </div>
     </div>
   </div>
-  <div class="num">6</div>
-</section>
-
-<!-- 7 -->
-<section class="slide moss" data-notes="Kolem bitev je meta. Kampaň má čtyři kapitoly, každou za jiný kmen a s bossem na konci, dohromady 24 misí s příběhem a vypravěčem. Po misi je odměna: mince, puclíky karet, pláty a body do battle passu. Je tam obchod a multiplayer: co-op s kamarádem, dva na dva a PvP. Hra je česky i anglicky.">
-  <div class="pad">
-    <div class="kick">Kolem bitev</div>
-    <h2>Kampaň, odměny, multiplayer</h2>
-    <img class="div" src="../img/divider.webp" alt="">
-    <div class="stats">
-      <div class="card"><b>4</b><span>kapitoly kampaně</span></div>
-      <div class="card"><b>24</b><span>misí s příběhem</span></div>
-      <div class="card"><b>22</b><span>karet v balíčku kmene</span></div>
-      <div class="card"><b>2</b><span>jazyky: CZ a EN</span></div>
-    </div>
-    <ul class="hex" style="margin-top:34px">
-      <li><b>Kampaň:</b> Střepy Zlatého žaludu, Horské stezky, Drápošovo pokání, Šnečí vzpoura. Každá s bossem.</li>
-      <li><b>Odměny:</b> mince, puclíky karet, kovářské pláty, battle pass, obchod.</li>
-      <li><b>Multiplayer:</b> co-op s kamarádem, 2 na 2 a PvP na zrcadlových mapách.</li>
-    </ul>
-  </div>
-  <div class="num">7</div>
-</section>
-
-<!-- 8 -->
-<section class="slide paper" data-notes="Technicky: hra běží na našem NoxEnginu. Simulace je v Rustu a je deterministická, takže replaye a multiplayer sedí na tick. Obsah a balanc jsou v JSON datech, laděné bot proti botovi. Modely kmenů jsou z Blenderu. Testy hlídají každou mechaniku. Výstup: APK pro Android, verze do prohlížeče. Pro slabší telefony je v nastavení kvalita grafiky a rozlišení se samo přizpůsobí výkonu.">
-  <div class="pad">
-    <div class="cols" style="grid-template-columns:1fr 330px;height:100%">
-      <div>
-        <div class="kick">Pod kapotou</div>
-        <h2>Jak je to postavené</h2>
-        <img class="div" src="../img/divider.webp" alt="">
-        <ul class="hex">
-          <li><b>NoxEngine:</b> simulace v Rustu, deterministická, takže replaye a multiplayer sedí na tick.</li>
-          <li><b>Data:</b> karty, mise a balanc v JSON, laděné bitvami bot proti botovi.</li>
-          <li><b>3D:</b> zvířata, budovy a animace z Blenderu, kapela u táboráku v menu.</li>
-          <li><b>Testy</b> na každou mechaniku a zlatý replay celé mise.</li>
-          <li><b>Výkon na mobilu:</b> kvalita grafiky nízká / střední / vysoká, adaptivní rozlišení.</li>
-        </ul>
-      </div>
-      <div class="phone"><img src="../img/menu.webp" alt="Hlavní menu"></div>
-    </div>
-  </div>
-  <div class="num">8</div>
-</section>
-
-<!-- 9 -->
-<section class="slide forest" data-notes="A to je vše. Hru si stáhnete na Android z webu, nebo ji hned zahrajete v prohlížeči, i na iPhonu. Budu rád za zpětnou vazbu, hlavně na balanc kmenů. Díky!">
-  <div class="pad" style="display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:center">
-    <div>
-      <img src="../img/logo.webp" alt="Hexshot" style="width:420px;filter:drop-shadow(0 8px 0 #0006)">
-      <h2 style="margin-top:26px">Zahrajte si</h2>
-      <p class="lead" style="color:#f1e6cc">Android ke stažení, iPhone a počítač v prohlížeči.</p>
-      <p style="font:800 34px Nunito;color:var(--gold);margin-top:22px">weesternox.github.io/hexshot</p>
-      <p class="lead" style="font-size:26px;color:#e4d8bb">Díky! Zpětnou vazbu hlavně na balanc kmenů.</p>
-    </div>
-    <div class="card" style="padding:22px;display:grid;place-items:center"><div id="qr" style="width:300px;height:300px"></div></div>
-  </div>
-  <div class="num">9</div>
 </section>
 
 </div>
@@ -267,15 +260,18 @@ img{max-width:100%}
 {
 const slides = [...document.querySelectorAll(".slide")];
 const notes = document.getElementById("notes");
+slides.forEach((s, j) => {
+  s.insertAdjacentHTML("beforeend", `<div class="vig"></div><div class="prog"><i style="width:${(j + 1) / slides.length * 100}%"></i></div>` + (j ? `<div class="chap"><b>${String(j + 1).padStart(2, "0")}</b> / ${slides.length} · ${s.dataset.chap}</div>` : ""));
+});
 let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
 function fit() {
   const s = Math.min(innerWidth / 1600, innerHeight / 900);
-  slides.forEach(x => { x.style.setProperty("--fit", `scale(${s})`); x.style.transform = `scale(${s})`; });
+  slides.forEach(x => x.style.transform = `scale(${s})`);
 }
 function show(n) {
   i = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((x, j) => x.classList.toggle("on", j === i));
-  notes.innerHTML = `<b>${i + 1}/${slides.length}</b> ${slides[i].dataset.notes || ""}`;
+  notes.innerHTML = `<b>${i + 1}/${slides.length} · ${slides[i].dataset.chap}</b> ${slides[i].dataset.notes || ""}`;
   history.replaceState(null, "", "#" + (i + 1));
 }
 addEventListener("resize", fit);
@@ -293,7 +289,7 @@ let sx = null;
 addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive: true});
 addEventListener("touchend", e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); sx = null; });
 setTimeout(() => document.getElementById("hint").style.opacity = 0, 4000);
-if (window.QRCode) new QRCode(document.getElementById("qr"), {text: "https://weesternox.github.io/hexshot/", width: 300, height: 300, colorDark: "#2a201b", colorLight: "#fffaf0"});
+if (window.QRCode) new QRCode(document.getElementById("qr"), {text: "https://weesternox.github.io/hexshot/", width: 220, height: 220, colorDark: "#120d0a", colorLight: "#f6ead2"});
 fit(); show(i);
 }
 </script>
